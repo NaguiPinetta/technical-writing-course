@@ -23,12 +23,15 @@ A how-to guide answers in a fixed order:
 5. **How to check that it worked.** A command to run and what it shows.
 6. **What to do if it did not.** The one or two failures that really happen.
 
-The fifth part is the one most often missing. Without it, a reader who made a typing mistake in step 2 finds out when a customer has not paid.
+The fifth part is easy to forget, because the writer knows that the steps work. Without it, a reader who made a typing mistake in step 2 finds out when a customer has not paid.
 
 In Heronbill the check is already built in. Since version 1.4 there is a trial run that sends nothing:
 
+```bash
+node heronbill.mjs remind --dry-run
 ```
-$ node heronbill.mjs remind --dry-run
+
+```text
 reminders on, 3 days
 B-104 skipped: no address
 B-105 would remind Elif Kaya
@@ -44,7 +47,7 @@ One look tells the reader that the setting arrived ("on, 3 days"), who gets an e
 - **The reader is in the middle of something.** They came with a goal. Each sentence that does not lead there is one they have to read and throw away.
 - **It takes work off somebody.** The same question reached Rui in the support inbox three times. A guide with exact names answers it once.
 - **A check stops silent mistakes.** With the old name of the setting, Heronbill prints one line of warning and sends nothing.
-- **It is quick to keep right.** When the setting was renamed in version 1.4, one step had to change. In a long essay, somebody has to find the places first.
+- **It is quick to keep right.** When a setting is renamed, as in version 1.4, you can see which step has to change. In a long essay, somebody has to find the places first.
 
 ## 3 · Try it
 
@@ -52,7 +55,7 @@ About twenty minutes. You turn the page about reminders into a guide that works.
 
 1. Open the Check it card after this one. Read the old page and write down every question it leaves open.
 2. Answer your questions from the program, not from the old page. Copy the practice tool with `node ~/technical-writing-course/practice/start.mjs heronbill`, go into the new folder, and open `settings.txt`. You are looking for the name of the setting and for its value now.
-3. Set it to 3 and run `node heronbill.mjs remind --dry-run`. Read the four lines it prints.
+3. Set it to 3 and run `node heronbill.mjs remind --dry-run`. Read the four lines it prints. If there are fewer, your copy has been used: delete its folder `data` and run the command again.
 4. Write a title that names the goal. Under it, say in two sentences what the reader gets and what will surprise them.
 5. Add a part called "Before you start" about customers without an address.
 6. Write the steps. One action each, starting with what to do, with the exact file, name and value.
@@ -62,7 +65,7 @@ If you prefer your own editor, run `node ~/technical-writing-course/practice/sta
 
 **Check your work:** use the Check it card after this one, or run `node ~/technical-writing-course/practice/check.mjs 7.2 ~/writing-practice/7-2.md`. It looks for the parts, the exact names and short sentences. It cannot tell whether the guide is true. For that, run `node ~/technical-writing-course/practice/check.mjs run ~/writing-practice/7-2.md`, which tries the commands of your guide on a fresh copy of Heronbill.
 
-**What you should see:** (1) At least three open questions: which file, which name, which value. Before you start, one of the nine points passes, the headings. (2) The line `REMIND_DAYS=0`; zero means off. (3) "reminders on, 3 days", one customer skipped and two who would get an email. (4) to (7) The points pass one by one. With `run`, you see the setting change and then the same four lines as in step 3.
+**What you should see:** (1) At least three open questions: which file, which name, which value. Before you start, one of the nine points passes, the headings. (2) The line `REMIND_DAYS=0`; zero means off. (3) "reminders on, 3 days", one customer skipped and two who would get an email. (4) to (7) The points pass one by one. With `run`, you see the setting change, and for the trial run the same four lines as in step 3.
 
 ## 4 · On your own work
 
@@ -79,7 +82,7 @@ If you find that the guide has two goals, make two guides. "Set up reminders and
 
 1. Who is a how-to guide for? **Somebody who already uses the thing and wants to reach one goal.**
 2. What comes before the steps? **What the reader gets, and what must be true before they start.**
-3. Which part is most often missing? **How to check that it worked.**
+3. What happens without a way to check? **A mistake stays hidden until a customer has not paid.**
 4. Where does the reason for using files instead of a database go? **On another page, linked at the end.**
 5. Where do the exact names and values come from? **From the program, not from the old page.**
 
@@ -119,7 +122,7 @@ Then, what must be true before you start. A customer without an email address ge
 
 Then the steps. Open the settings file. Set remind days to three. Run the command. One action in each step, with the exact names.
 
-And here is the part that most guides forget. How do I know that it worked? Heronbill has a trial run that sends nothing. It answers, reminders on, three days, and it lists who would get an email. One look, and the reader is sure.
+And here is the part that is easy to forget. How do I know that it worked? Heronbill has a trial run that sends nothing. It answers, reminders on, three days, and it lists who would get an email. One look, and the reader is sure.
 
 Last, the one thing that really goes wrong. No email arrived? Then look for the words no address.
 

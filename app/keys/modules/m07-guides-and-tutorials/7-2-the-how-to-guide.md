@@ -20,8 +20,8 @@ The title names the goal. Then say what the reader gets, with the surprises.
 at: A customer without an email address gets nothing, so this belongs before the steps
 What must be true, numbered steps, how to check, and what to do if it failed.
 
-## The part that is missing
-at: The fifth part is the one most often missing
+## The part that is easy to forget
+at: The fifth part is easy to forget
 Without a check, a typing mistake shows up when a customer has not paid.
 
 ## A check that sends nothing

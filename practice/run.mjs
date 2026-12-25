@@ -23,8 +23,14 @@ export async function runGuide(md) {
 		const parts = fence ? [line.trim()] : [...line.matchAll(/`([^`]+)`/g)].map((m) => m[1].trim());
 		for (const raw of parts) {
 			const p = raw.replace(/^\$\s+/, '');
-			const s = p.match(/^([A-Z_]+)=(.*)$/);
-			if (s) { if (NAMES.includes(s[1])) set(s[1], s[2]); continue; }
+			const s = p.match(/^([A-Z_]+)\s*=\s*(.*)$/);
+			if (s) {
+				if (!NAMES.includes(s[1])) continue;
+				// "`REMIND_DAYS=0` turns them off" explains a value; only a step or a code block tells the reader to set it.
+				if (!fence && s[2] === '0' && !/^\s*\d+[.)]\s/.test(line)) { out.push({ level: 'warn', text: `Mentioned, not set: ${p}` }); continue; }
+				set(s[1], s[2]);
+				continue;
+			}
 			if (!/^node\s+heronbill\.mjs\b/.test(p)) { if (fence && /^(node|npm|npx|curl|cd|git|cp|mv|rm|sudo)\s/.test(p)) out.push({ level: 'warn', text: `Skipped, not run: ${p}` }); continue; }
 			if (/[|;&<>`$]/.test(p)) { out.push({ level: 'warn', text: `Skipped, one plain command at a time: ${p}` }); continue; }
 			const args = (p.match(/"[^"]*"|'[^']*'|\S+/g) || []).slice(2).map((a) => a.replace(/^(["'])(.*)\1$/, '$2'));

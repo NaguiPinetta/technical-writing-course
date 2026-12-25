@@ -31,7 +31,7 @@ for (const f of lessons) {
 		const id = rel.match(/\/(\d+)-(\d+)-/).slice(1).join('.');
 		assert.equal(md.split('\n')[0], `# ${TITLES[rel]}`);
 		assert.match(md, /\*\*Covers:\*\*.*\*\*Does not cover:\*\*/);
-		assert.deepEqual([...md.matchAll(/^## (.*)$/gm)].map((m) => m[1]), SECTIONS);
+		assert.deepEqual([...md.replace(/^```[\s\S]*?^```/gm, '').matchAll(/^## (.*)$/gm)].map((m) => m[1]), SECTIONS);
 		const [body, script] = md.split('<summary>Video script</summary>');
 		assert.ok(script, 'no video script');
 		const words = count(body.split('<details>')[0]);
@@ -47,7 +47,7 @@ for (const f of lessons) {
 		assert.match(md.split('## 3 · Try it')[1].trim(), /^About /, 'Try it starts with the time');
 		assert.match(md, /\]\(\.\.\/\.\.\/kit\/writing-record\.md\)/);
 		// words may be quoted as examples: "simply", `simply`, or in a code block
-		const own = md.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`|"[^"\n]*"|“[^”\n]*”|^>.*$/gm, '').replace(/^# .*$/m, '');
+		const own = md.replace(/\]\([^)\s]*\)/g, ']').replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`|"[^"\n]*"|“[^”\n]*”|^>.*$/gm, '').replace(/^# .*$/m, '');
 		assert.doesNotMatch(own, /—|\bsimply\b|\bobviously\b/i, 'see the style guide: no em dashes, "simply" or "obviously"');
 		assert.doesNotMatch(own, /!(?=\s|$)/m, 'no exclamation marks');
 	});

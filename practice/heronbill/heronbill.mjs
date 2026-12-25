@@ -1,17 +1,18 @@
 #!/usr/bin/env node
-// Heronbill 1.4: sends bills and payment reminders for a small workshop. The practice tool of the course
+// Heronbill 1.4: keeps the bills of a small workshop and sends payment reminders. The practice tool of the course
 // "Technical writing for builders". Invented for the course. It works offline and never sends a real email:
 // every email becomes a text file in outbox/. Needs Node 18 or later, no installs.
+import { fileURLToPath } from 'node:url';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 
 const VERSION = '1.4.0';
-const HERE = import.meta.dirname ?? new URL('.', import.meta.url).pathname;
+const HERE = fileURLToPath(new URL('.', import.meta.url));
 const at = (...p) => join(HERE, ...p);
 const DATA = at('data', 'bills.json');
 
-class Fail extends Error { constructor(code, message, status = 422) { super(message); this.code = code; this.status = status; } }
+class Fail extends Error { constructor(code, message, status = 422, head = {}) { super(message); this.code = code; this.status = status; this.head = head; } }
 
 function settings() {
 	const out = { CURRENCY: 'EUR', REMIND_DAYS: '0', SENDER: 'Heronbill', TODAY: '', READ_KEY: '', WRITE_KEY: '' };
@@ -124,8 +125,8 @@ export function serve(port) {
 			while (hits.length && now - hits[0] > 60000) hits.shift();
 			if (hits.length >= 60) return send(429, { error: { code: 'E40', message: 'Slow down' } }, { 'retry-after': String(Math.ceil((60000 - (now - hits[0])) / 1000)) });
 			hits.push(now);
-			const key = (req.headers.authorization || '').replace(/^Bearer /, '');
-			if (!key || ![S.READ_KEY, S.WRITE_KEY].includes(key)) throw new Fail('E02', 'Bad key', 401);
+			const key = (req.headers.authorization || '').match(/^Bearer +(\S+)$/i)?.[1];
+			if (!key || ![S.READ_KEY, S.WRITE_KEY].includes(key)) throw new Fail('E02', 'Bad key', 401, { 'www-authenticate': 'Bearer' });
 			const url = new URL(req.url, 'http://localhost');
 			const [, v, kind, id, action] = url.pathname.split('/');
 			if (v !== 'v1' || kind !== 'bills') throw new Fail('E03', 'Not found', 404);
@@ -142,7 +143,7 @@ export function serve(port) {
 				return send(200, { bills: page.map(view), next: list.length > limit ? page.at(-1).id : null });
 			}
 			if (req.method === 'GET' && id && !action) return send(200, view(find(db, id)));
-			if (req.method !== 'POST') throw new Fail('E04', 'Not allowed', 405);
+			if (req.method !== 'POST') throw new Fail('E04', 'Not allowed', 405, { allow: action ? 'POST' : id ? 'GET' : 'GET, POST' });
 			if (key !== S.WRITE_KEY) throw new Fail('E05', 'Read only key', 403);
 			if (!id) {
 				let raw = '';
@@ -158,7 +159,7 @@ export function serve(port) {
 			throw new Fail('E03', 'Not found', 404);
 		} catch (e) {
 			if (!(e instanceof Fail)) return send(500, { error: { code: 'E99', message: 'Error' } });
-			send(e.status, { error: { code: e.code, message: e.message } });
+			send(e.status, { error: { code: e.code, message: e.message } }, e.head);
 		}
 	});
 	srv.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? 'Error E31: Port in use' : e.message); process.exit(1); });

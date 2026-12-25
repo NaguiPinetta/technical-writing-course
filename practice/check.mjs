@@ -7,10 +7,11 @@
 //   node ~/technical-writing-course/practice/check.mjs --list
 //
 // Exit code: 0 all pass, 1 something fails. Needs Node 18 or later.
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { basename, dirname, join, relative, resolve } from 'node:path';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { LESSONS } from '../app/src/lib/check/index.js';
 import { VALIDATORS } from '../app/src/lib/check/text.js';
+import { checkLinks } from './check-links.mjs';
 import { runGuide } from './run.mjs';
 
 const color = process.stdout.isTTY && !process.env.NO_COLOR;
@@ -34,27 +35,10 @@ if (!['links', 'run'].includes(id) && !LESSONS[id]) stop(`No lesson called "${id
 if (!file) stop('Which file or folder? Put its name at the end of the command.');
 const path = resolve(file);
 if (!existsSync(path)) stop(`${path} does not exist.`);
+if (id !== 'links' && statSync(path).isDirectory()) stop(`${path} is a folder. Name the file.`);
 
 if (id === 'links') {
-	const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.name.startsWith('.') || e.name === 'node_modules' ? [] : e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.md') ? [join(d, e.name)] : []));
-	const root = statSync(path).isDirectory() ? path : dirname(path);
-	const anchors = (f) => readFileSync(f, 'utf8').replace(/```[\s\S]*?```/g, '').split('\n').filter((l) => /^#{1,6}\s/.test(l)).map((l) => l.replace(/^#+\s*/, '').replace(/[`*]/g, '').toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/ /g, '-'));
-	const out = [];
-	let n = 0, web = 0;
-	for (const f of root === path ? walk(path) : [path]) {
-		const md = readFileSync(f, 'utf8').replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
-		for (const [, href] of md.matchAll(/\]\(([^)\s]+)[^)]*\)/g)) {
-			if (/^[a-z]+:/i.test(href)) { web++; continue; }
-			n++;
-			const [p, hash] = href.split('#');
-			const to = p ? resolve(dirname(f), decodeURIComponent(p)) : f;
-			if (!existsSync(to)) out.push({ level: 'error', text: `${relative(root, f)}: "${href}" leads nowhere.` });
-			else if (hash && to.endsWith('.md') && !anchors(to).includes(hash.toLowerCase())) out.push({ level: 'error', text: `${relative(root, f)}: "${href}": ${basename(to)} has no such heading.` });
-		}
-	}
-	if (web) out.push({ level: 'warn', text: `${web} link${web > 1 ? 's' : ''} to websites ${web > 1 ? 'were' : 'was'} not checked: this tool stays offline.` });
-	if (!n && !web) out.push({ level: 'error', text: 'No links found.' });
-	finish(out, `${n} links between pages work.`);
+	finish(...checkLinks(path));
 } else if (id === 'run') {
 	finish(await runGuide(readFileSync(path, 'utf8')), 'Every heronbill command in the guide works on a fresh copy.');
 } else {

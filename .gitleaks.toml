@@ -1,0 +1,9 @@
+# Gitleaks settings for this course: the default rules, plus the two practice keys of Heronbill, which are fake by design
+# and work only on the learner's own computer. The whole value must match, so any other key is still reported.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Practice keys of the offline tool Heronbill"
+regexTarget = "secret"
+regexes = ['''^practice-(read|write)$''']

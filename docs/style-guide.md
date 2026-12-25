@@ -28,7 +28,7 @@ must be true for the program.** Try it before you write it, in a copy (`PRACTICE
 and paste real output. Facts that are often got wrong:
 - `remind` runs only when somebody runs it. It does not run by itself. `REMIND_DAYS` goes from 0 (off) to 30. It was `REMINDER_DELAY` before 1.4.
 - With `REMIND_DAYS=3` on the practice date 2027-03-10, `remind` reminds B-105 and B-106 and skips B-104 (no address).
-- One reminder for each bill. Overdue bills get none. Commands read the settings each time; a running API must be restarted.
+- One reminder for each bill. The `remind` command skips overdue bills and bills due later than the days you set. The API call for one bill (`POST /v1/bills/{id}/reminder`) checks neither: it sends one for an overdue bill too, even when `REMIND_DAYS` is 0. So write these limits as facts about the `remind` command. Commands read the settings each time; a running API must be restarted.
 - API: only on this computer, `Authorization: Bearer practice-read` or `practice-write`; `limit` 1 to 50, default 5; `after` for the next page; 60 calls a minute.
 - No email is sent: files in `outbox/`. There is no undo for `pay`.
 - The planning note, the FAQ, `docs/api.md` and the Portuguese page contain things that are no longer true, on purpose.

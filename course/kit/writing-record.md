@@ -33,12 +33,12 @@ Mark every line: **decided**, **guess (?)** or **open**. A guess that is marked 
 **Writing record of (your project)**
 
 **0 Start**
-- What we document: ...
-- Who writes it today: ...
-- Where a stranger got stuck: ...
+- What we document: ... (decided)
+- Who writes it today: ... (decided)
+- Where a stranger got stuck: ... (?)
 
 **1 Readers**
-- ...
+- ... (open)
 ```
 
 **Done when** every section has at least one line marked decided, and somebody else can say from it who your readers are and which source wins.

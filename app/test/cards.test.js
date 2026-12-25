@@ -21,7 +21,7 @@ for (const p of written) {
 		const md = readFileSync(join(course, p), 'utf8');
 		const { title, cards } = toCards(md, { video: 'x.mp4' });
 		for (const c of cards) if (c.k === 'read') assert.ok(c.md.trim(), 'empty card');
-		const expected = md.replace(/<details>\s*<summary>Video script<\/summary>[\s\S]*?<\/details>/, '').replace(/<\/?(details|summary)>/g, ' ').replace(/^# .*$/m, '').replace(/^## .*$/gm, '').replace('Sources and further reading', '');
+		const expected = md.replace(/<details>\s*<summary>Video script<\/summary>[\s\S]*?<\/details>/, '').replace(/<\/?(details|summary)>/g, ' ').split(/(^```[\s\S]*?^```)/m).map((x) => (x.startsWith('```') ? x : x.replace(/^# .*$/m, '').replace(/^## .*$/gm, ''))).join('').replace('Sources and further reading', '');
 		const once = (txt) => { const seen = new Set(); return txt.split('\n').filter((l) => { if (!l.startsWith('|')) return true; if (seen.has(l)) return false; seen.add(l); return true; }).join('\n'); };
 		// a long table repeats its header on each card; count it once
 		const got = cards.map((c) => [c.md, c.ans, c.sources].filter(Boolean).join('\n')).join('\n');
