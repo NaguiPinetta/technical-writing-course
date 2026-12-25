@@ -1,0 +1,96 @@
+openapi: 3.1.0
+info:
+  title: Heronbill API
+  version: 1.4.0
+servers:
+  - url: http://localhost:4180/v1
+security:
+  - key: []
+paths:
+  /bills:
+    get:
+      operationId: listBills
+      summary: List
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [open, overdue, paid]
+        - name: limit
+          in: query
+          description: The limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 5
+        - name: after
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+        "400":
+          description: Bad request
+        "401":
+          description: Unauthorized
+    post:
+      operationId: addBill
+      summary: Create
+      responses:
+        "201":
+          description: Created
+        "422":
+          description: Error
+  /bills/{id}:
+    get:
+      operationId: getBill
+      summary: Get
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+        "404":
+          description: Not found
+  /bills/{id}/payment:
+    post:
+      operationId: payBill
+      summary: Payment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+        "409":
+          description: Conflict
+  /bills/{id}/reminder:
+    post:
+      operationId: remindBill
+      summary: Reminder
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+        "409":
+          description: Conflict
+components:
+  securitySchemes:
+    key:
+      type: http
+      scheme: bearer

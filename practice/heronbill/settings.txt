@@ -1,0 +1,8 @@
+# Heronbill settings. The two keys are for practice only: the API answers only on this computer.
+SENDER=Alder Frame Shop
+CURRENCY=EUR
+REMIND_DAYS=0
+READ_KEY=practice-read
+WRITE_KEY=practice-write
+# The practice date, so that everybody gets the same results. Remove the line to use the real date.
+TODAY=2027-03-10

@@ -1,0 +1,110 @@
+{
+	"customers": [
+		{
+			"id": "C-01",
+			"name": "Ana Lima",
+			"email": "ana@example.com"
+		},
+		{
+			"id": "C-02",
+			"name": "Bruno Costa",
+			"email": "bruno@example.com"
+		},
+		{
+			"id": "C-03",
+			"name": "Chen Wei",
+			"email": "chen@example.com"
+		},
+		{
+			"id": "C-04",
+			"name": "Dora Novak",
+			"email": ""
+		},
+		{
+			"id": "C-05",
+			"name": "Elif Kaya",
+			"email": "elif@example.com"
+		},
+		{
+			"id": "C-06",
+			"name": "Farid Rahimi",
+			"email": "farid@example.com"
+		}
+	],
+	"bills": [
+		{
+			"id": "B-101",
+			"customer": "C-01",
+			"amount": 84,
+			"due": "2027-02-12",
+			"paid": "2027-02-10"
+		},
+		{
+			"id": "B-102",
+			"customer": "C-02",
+			"amount": 145.5,
+			"due": "2027-02-20"
+		},
+		{
+			"id": "B-103",
+			"customer": "C-03",
+			"amount": 60,
+			"due": "2027-02-26",
+			"paid": "2027-03-01"
+		},
+		{
+			"id": "B-104",
+			"customer": "C-04",
+			"amount": 210,
+			"due": "2027-03-12"
+		},
+		{
+			"id": "B-105",
+			"customer": "C-05",
+			"amount": 95.25,
+			"due": "2027-03-11"
+		},
+		{
+			"id": "B-106",
+			"customer": "C-01",
+			"amount": 130,
+			"due": "2027-03-13"
+		},
+		{
+			"id": "B-107",
+			"customer": "C-06",
+			"amount": 48,
+			"due": "2027-03-08"
+		},
+		{
+			"id": "B-108",
+			"customer": "C-02",
+			"amount": 320,
+			"due": "2027-03-15"
+		},
+		{
+			"id": "B-109",
+			"customer": "C-03",
+			"amount": 75,
+			"due": "2027-03-17"
+		},
+		{
+			"id": "B-110",
+			"customer": "C-05",
+			"amount": 150,
+			"due": "2027-03-24"
+		},
+		{
+			"id": "B-111",
+			"customer": "C-06",
+			"amount": 66.4,
+			"due": "2027-04-02"
+		},
+		{
+			"id": "B-112",
+			"customer": "C-04",
+			"amount": 180,
+			"due": "2027-04-09"
+		}
+	]
+}

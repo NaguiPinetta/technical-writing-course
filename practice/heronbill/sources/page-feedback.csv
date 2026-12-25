@@ -1,0 +1,8 @@
+page,yes,no,comment
+README.md,6,9,"What does it do?"
+reminders.md,3,28,"Which variable?"
+reminders.md,0,0,"I set it to 3 and nothing happened until I ran remind."
+api.md,2,14,"No example. Where does the key go?"
+faq.md,1,11,"The answer to every question is: see the documentation."
+errors.md,4,17,"I know it is an invalid amount. What is a valid one?"
+release-notes.md,1,8,"Do I have to do anything?"
