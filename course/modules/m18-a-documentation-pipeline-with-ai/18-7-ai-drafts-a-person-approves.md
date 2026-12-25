@@ -121,7 +121,7 @@ An invented default looks exactly like a true one. The only thing that separates
 
 So the person who approves does three things. Reads each claim against its source. Tries what can be tried. Signs, or sends it back. Only then does the page change, first in English and then in each translation. Nothing in this pipeline publishes on its own, and that is a design choice, not a missing feature.
 
-Check in a fixed order. Does the old text match the page? Does every claim have a source you opened? Were the names and numbers tried? Did anything else change? Keep the rejected proposals with a reason. After a few releases, the reasons tell you what to add to your request.
+Check in a fixed order. Does the old text match the page? Does every claim have a source you opened? Were the names and numbers tried? Did anything else change? Did any private data slip in? Keep the rejected proposals with a reason. After a few releases, the reasons tell you what to add to your request.
 
 Start with one page. Write a proposal by hand, then let a model write the next, and compare how long the checking takes.
 

@@ -107,7 +107,7 @@ Next, follow one action. When somebody runs the reminder command, the program re
 
 Then the part that lists always miss. What follows from this? The person who built it gave the answer in an interview. Ines backs up one folder and she is done. The price is that two people cannot safely write at the same moment. Each change saves the whole file, so one can overwrite the other, and nothing warns you.
 
-One more thing follows. A command reads the settings every time. The interface for programs stays running and read them only at the start. Change a setting, and you restart it.
+One more thing follows. A command reads the settings every time. The interface for programs stays running and reads them only at the start. Change a setting, and you restart it.
 
 Leave out what the reader cannot use, such as how the code loops over the bills. Somebody who changes the code will read the code.
 

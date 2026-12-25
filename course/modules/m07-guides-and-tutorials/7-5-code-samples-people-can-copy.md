@@ -107,7 +107,7 @@ There is a trap. Placeholders feel more correct, because the real values will di
 
 And one rule with no exception here. A real key or password never goes on a page. Use a practice value.
 
-The facts are the same as before. The difference is that everything in a command box now runs as it stands.
+The page still says the same about adding a bill. The difference is that everything in a command box now runs as it stands.
 
 Your turn. Repair the page about looking up a bill. Then open your own page with the most commands. Paste each one into a clean terminal, exactly as written. Where one fails, or needs your hands first, you have found what your reader would have met.
 
