@@ -23,7 +23,7 @@ The page is missing most of them. For one limit, search for its name:
 
 ```
 $ grep -n "limit > 50" heronbill.mjs
-137:  if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw new Fail('E13', 'Bad limit', 400);
+138:  if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw new Fail('E13', 'Bad limit', 400);
 ```
 
 (The indentation is removed here.) You can read this without knowing the language well: below 1 or above 50, the call is refused with E13. The old `docs/api.md` says "max 100".

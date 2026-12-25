@@ -94,7 +94,7 @@ In Heronbill, the billing program of our framing shop, a bill is open, overdue o
 
 Now take the columns. Paying works in the first three rows. On a paid bill it gives an error and changes nothing. The reminder command sends only for the first row, and only when the bill is due soon enough and the customer has an address. The rest it leaves out.
 
-As you fill the cells, questions appear. The program has a second way in, for other software. In a trial for this lesson, that way sent a reminder for a bill that was already overdue. The command would not. So the sentence, late bills get no reminder, is true at one door and false at the other. A table makes you notice.
+As you fill the cells, questions appear. The program has a second way in, for other software. In a trial for this lesson, that way sent a reminder for a bill that was already overdue. The command would not. So the sentence, overdue bills get no reminder, is true at one door and false at the other. A table makes you notice.
 
 For our planned command that removes a payment, which is not built, you fill one more column. On the three unpaid rows it refuses and changes nothing. On a paid bill it removes the payment, and the bill is open or overdue again, as its due date says.
 

@@ -108,7 +108,7 @@ The note has five parts. In our framing shop we plan a command that removes a wr
 
 The goal. Add the command, so that the shop can fix a payment entered on the wrong bill. The reason matters, because it lets a builder notice an answer that misses the point.
 
-The limits. Do not change the programming interface or the reminder email. Add no packages. Keep the reminder date.
+The limits. Do not change the programming interface or the reminder email. Add no packages. Keep the reminded date.
 
 The files. You may change the program file and the list of errors. The settings and the data stay as they are.
 

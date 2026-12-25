@@ -92,7 +92,7 @@ A persona does that for your writing. It is a short picture of one typical reade
 
 Keep what changes your writing. What did they come to do? What do they already know? What can they not see? Where do they read?
 
-Take Rui, who answers the support mail for our billing program, Heronbill. Rui has half a day a week. He opens the pages to find an answer he can paste into a reply. He knows the shop. Perhaps he does not know what changed last week, unless a page says it. Every one of those sentences changes how you write.
+Take Rui, who answers the support mail for our billing program, Heronbill. Rui has half a day a week. He opens the pages to find an answer he can paste into a reply. He knows the shop. Perhaps he does not know what changed in the last version, unless a page says it. Every one of those sentences changes how you write.
 
 Now hear this one. A typical tech savvy user who wants an easy billing solution. Who is that? Anybody. It will never help you choose between two sentences.
 
