@@ -111,7 +111,7 @@ Markdown works like that. You write a page as plain text, with a few marks for h
 
 There is a common core with a public specification, called CommonMark. Headings, lists, links, emphasis, quotes and code blocks are in it. Around the core, different tools added their own extras.
 
-Picture the warning about paying a bill in Heronbill, our framing shop's billing program. There is no undo, so the writer wants it to stand out. They use a special warning box from one code site, a hint block from a documentation tool, and double equals signs for highlighting. In one place it looks fine. In another, the reader sees brackets, percent signs and equals signs in the middle of the most important sentence on the page.
+Picture the warning about paying a bill in Heronbill, our framing shop's billing program. There is no undo, so the writer wants it to stand out. They use a special warning box from one code site, a hint block from a documentation tool, and double equals signs for highlighting. In its own place, each one looks fine. Anywhere else, the reader sees brackets, percent signs and equals signs in the middle of the most important sentence on the page.
 
 The move is small. Write the word warning, make it bold if you like, and say it: there is no undo, check the bill number first. It reads the same everywhere.
 
