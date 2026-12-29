@@ -40,7 +40,7 @@ in their style. Lessons do not depend on what the learner wrote before.
 ## Links to other courses (link once where it fits, do not repeat them)
 Base `https://naguipinetta.github.io/`: `ai-product-course/` (what to build, requirement documents for products, personas, UX writing in AI features,
 other countries), `api-design-course/` (designing an API), `git-github-course/` (Git, pull requests, commit messages, README),
-`design-course/` (how forms and states look), `running-production-course/` (runbooks), `ai-agents-at-work-course/` (agent files), `ai-agents-course/` (building agents).
+`design-course/` (how forms and states look), `production-course/` (runbooks), `ai-agents-at-work-course/` (agent files), `ai-agents-course/` (building agents).
 
 ## Lesson page template
 ```

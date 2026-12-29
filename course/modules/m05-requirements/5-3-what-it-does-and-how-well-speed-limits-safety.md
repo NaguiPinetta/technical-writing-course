@@ -1,6 +1,6 @@
 # Lesson 5.3 · What it does, and how well: speed, limits, safety
 
-**Covers:** functional and non-functional requirements; giving a quality a number and a condition; speed, limits and safety. **Does not cover:** how binding each line is (Lesson [5.4](5-4-words-that-bind-must-should-may.md)), odd inputs (Lesson [5.5](5-5-edge-cases-and-what-is-out-of-scope.md)), or keeping a running system healthy (the course [Running production](https://naguipinetta.github.io/running-production-course/)).
+**Covers:** functional and non-functional requirements; giving a quality a number and a condition; speed, limits and safety. **Does not cover:** how binding each line is (Lesson [5.4](5-4-words-that-bind-must-should-may.md)), odd inputs (Lesson [5.5](5-5-edge-cases-and-what-is-out-of-scope.md)), or keeping a running system healthy (the course [Running production](https://naguipinetta.github.io/production-course/)).
 
 ## 1 · The idea
 

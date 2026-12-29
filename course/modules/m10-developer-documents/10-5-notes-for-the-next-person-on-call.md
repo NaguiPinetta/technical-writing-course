@@ -1,6 +1,6 @@
 # Lesson 10.5 · Notes for the next person on call
 
-**Covers:** a short note for whoever looks after a tool when you are away; one check, the failures that happen, and whom to ask. **Does not cover:** full runbooks for services that run day and night (the runbook lessons of [Running services in production](https://naguipinetta.github.io/running-production-course/)) or a troubleshooting page for users (Lesson [8.2](../m08-help-and-troubleshooting/8-2-from-symptom-to-fix.md)).
+**Covers:** a short note for whoever looks after a tool when you are away; one check, the failures that happen, and whom to ask. **Does not cover:** full runbooks for services that run day and night (the runbook lessons of [Running services in production](https://naguipinetta.github.io/production-course/)) or a troubleshooting page for users (Lesson [8.2](../m08-help-and-troubleshooting/8-2-from-symptom-to-fix.md)).
 
 ## 1 · The idea
 
@@ -83,7 +83,7 @@ In section 10 of your [writing record](../../kit/writing-record.md), write who a
 
 <summary>Sources and further reading</summary>
 
-- The runbook lessons in [Running services in production](https://naguipinetta.github.io/running-production-course/) go further, with alerts and escalation.
+- The runbook lessons in [Running services in production](https://naguipinetta.github.io/production-course/) go further, with alerts and escalation.
 
 The one-screen note and its order are a choice of this course. All text and examples in this lesson are original.
 

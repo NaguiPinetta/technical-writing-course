@@ -3,6 +3,7 @@ import { marked } from 'marked';
 import { toCards } from './cards.js';
 import { EXERCISES } from './exercises.js';
 import { parseKeys, applyKeys } from './keys.js';
+import { offlineLinks } from './offline-links.js';
 import assets from './generated/assets.json';
 
 const files = import.meta.glob('../../../course/**/*.md', { query: '?raw', import: 'default', eager: true });
@@ -39,8 +40,7 @@ function resolve(href, from) {
 	return decodeURIComponent(u.pathname.slice(1)) + u.hash;
 }
 export function html(md, from) {
-	return marked
-		.parse(md)
+	return offlineLinks(marked.parse(md))
 		.replace(/(href|src)="([^"]+)"/g, (all, attr, v) => {
 			if (/^(https?:|mailto:|#)/.test(v)) return attr === 'href' ? `href="${v}" target="_blank" rel="noopener"` : all;
 			const r = resolve(v, from);

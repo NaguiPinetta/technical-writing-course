@@ -13,6 +13,8 @@ export default {
 	kitLede: 'Each module adds one tool to your kit: templates, checklists and plans for your own documents.',
 	// folder the learner cloned the course into, for the "run it" box
 	repoDir: 'technical-writing-course',
+	// our courses that are online; links to the others show as plain text
+	coursesOnline: ['system-design-course', 'docker-course', 'api-design-course', 'security-course', 'ai-agents-course', 'git-github-course', 'ai-engineering-course'],
 	// localStorage key prefix (keeps two courses on one browser apart)
 	storage: 'tw',
 	cardTypes: [

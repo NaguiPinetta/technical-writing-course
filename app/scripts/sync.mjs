@@ -43,6 +43,11 @@ if (!Object.keys(media).length && process.env.MEDIA_URL && existsSync(out('media
 	for (const id of JSON.parse(readFileSync(out('media-online.json'), 'utf8'))) media[id] = process.env.MEDIA_URL + `l${id}.mp4`;
 }
 
+// these are served by the site itself; the Pages workflow puts the files in place (TASK-05)
+if (process.env.MEDIA_URL && existsSync(out('media-pages.json')) && !existsSync(out('static/media/l0-1.mp4'))) {
+	for (const id of Object.keys(JSON.parse(readFileSync(out('media-pages.json'), 'utf8')))) media[id] = `media/l${id}.mp4`;
+}
+
 mkdirSync(out('src/lib/generated'), { recursive: true });
 writeFileSync(out('src/lib/generated/assets.json'), JSON.stringify({ labs, media }, null, 1));
 console.log(`sync: ${readdirSync(out('static/diagrams')).length} diagrams, ${labs.length} labs, ${Object.keys(media).length} videos`);
