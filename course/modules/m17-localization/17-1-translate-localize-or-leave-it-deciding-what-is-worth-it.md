@@ -84,7 +84,7 @@ In section 17 of your [writing record](../../kit/writing-record.md), write which
 
 <summary>Sources and further reading</summary>
 
-- Unicode CLDR, the Common Locale Data Repository, is the public collection of locale data that many programs use. Lesson [17.4](17-4-dates-numbers-money-names-and-units.md) uses it.
+- Unicode CLDR (Common Locale Data & Rules) is the public collection of locale data that many programs use. Lesson [17.4](17-4-dates-numbers-money-names-and-units.md) uses it.
 
 The four questions are a choice of this course. All text and examples in this lesson are original.
 

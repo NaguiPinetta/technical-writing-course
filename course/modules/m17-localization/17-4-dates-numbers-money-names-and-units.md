@@ -28,7 +28,7 @@ A Brazilian who types `1.250` for twelve hundred and fifty creates a bill of **1
 
 The rule for a writer: **keep what the program reads, adapt what the reader reads.** In the text you can write 10/03/2027 and 1.250,00. In the command you write `2027-03-10` and `1250.00`, and say that they are the same date and amount.
 
-Where do the local forms come from? **Unicode CLDR**, the Common Locale Data Repository, records how each locale writes dates, numbers and currencies. Many programs read it through their language libraries. Asked for `pt-BR`, such a library gives `10/03/2027`, `10 de março de 2027` and `€ 1.250,00`.
+Where do the local forms come from? **Unicode CLDR**, short for Common Locale Data & Rules, records how each locale writes dates, numbers and currencies. Many programs read it through their language libraries. Asked for `pt-BR`, such a library gives `10/03/2027`, `10 de março de 2027` and `€ 1.250,00`.
 
 Three more things:
 
@@ -74,7 +74,7 @@ Give it twenty minutes.
 1. What is 10/03/2027 to a reader in Brazil? **10 March 2027.**
 2. How does Heronbill want that date and the amount 1.250,00? **2027-03-10 and 1250.00.**
 3. What does `--amount 1.250` create? **A bill of 1.25, without any warning.**
-4. What is Unicode CLDR? **A public repository of how each locale writes dates, numbers and money.**
+4. What is Unicode CLDR? **A public collection of how each locale writes dates, numbers and money.**
 5. Should a translated page convert euros to reais? **No, that would change the bill.**
 
 ## 6 · Writing note
@@ -85,7 +85,7 @@ In section 17 of your [writing record](../../kit/writing-record.md), write how y
 
 <summary>Sources and further reading</summary>
 
-- Unicode CLDR (Common Locale Data Repository), maintained by the Unicode Consortium.
+- Unicode CLDR (Common Locale Data & Rules, earlier Common Locale Data Repository), maintained by the Unicode Consortium.
 - ISO 8601 is the international standard behind the year-month-day form.
 
 All text and examples in this lesson are original.
@@ -106,7 +106,7 @@ Now type one point two five zero, meaning twelve hundred and fifty. The program 
 
 So here is the rule. Keep what the program reads, adapt what the reader reads. In your sentences, use the forms your reader knows. In the command, use the forms the program accepts. And put the two side by side, so the reader sees that they mean the same.
 
-Where do you learn how a place writes things? There is a public collection called Unicode C L D R, the common locale data repository. It records dates, numbers and money for each locale, and many programming libraries use it. Do not trust your memory for a language you do not use.
+Where do you learn how a place writes things? There is a public collection called Unicode C L D R, short for common locale data and rules. It records dates, numbers and money for each locale, and many programming libraries use it. Do not trust your memory for a language you do not use.
 
 Three more points. Money keeps its currency. A bill in euros stays in euros, even if you write it the Brazilian way. Changing it to reais would change the bill. Names stay as people write them, and you cannot assume which part comes first. And units need a decision: days travel well, inches do not.
 
