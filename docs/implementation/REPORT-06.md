@@ -12,7 +12,9 @@
   `actions/checkout@v7` and `actions/setup-node@v7` exist. The workflow itself has not run on GitHub.
 - Tests: 706 pass, 0 fail. Publish guard: ok. gitleaks: no leaks.
 
-Not checked: ISO 8601 and ISO/IEC 25010 (iso.org refuses automated reading), Keep a Changelog, the Google and Microsoft style guides, Vale,
-markdownlint, and the book named in 1.3. The OWASP LLM01 entry was seen by its title only.
+- Checked afterwards: Keep a Changelog and its six headings, the names of the Google and Microsoft style guides, Vale, markdownlint, OWASP
+  LLM01 "Prompt Injection", and the author of the book named in 1.3. All right.
 
-Still to do before publishing: those items, a native reader for the Portuguese and Arabic examples, and the workflow run on GitHub.
+Not checked: ISO 8601 and ISO/IEC 25010, because iso.org refuses automated reading. A person can open the two pages.
+
+Still to do before publishing: those two, a native reader for the Portuguese and Arabic examples, and the workflow run on GitHub.
