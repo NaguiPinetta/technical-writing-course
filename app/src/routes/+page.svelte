@@ -1,9 +1,10 @@
 <script>
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { onMount, tick } from 'svelte';
-	import Pixel from '$lib/components/Pixel.svelte';
-	import { store } from '$lib/store.js';
+	import Pixel from '#lib/components/Pixel.svelte';
+	import { store } from '#lib/store.js';
 	import config from '../../course.config.js';
+	const base = resolve('/').replace(/\/$/, ''); // the site's address without the last slash
 
 	let { data } = $props();
 	let done = $state({});

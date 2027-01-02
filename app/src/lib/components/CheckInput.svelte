@@ -1,7 +1,7 @@
 <script>
 	// A browser check: the learner types a command, patterns, a message or a file; a validator from
-	// $lib/check/text.js says what is right and what is not.
-	import { VALIDATORS } from '$lib/check/text.js';
+	// #lib/check/text.js says what is right and what is not.
+	import { VALIDATORS } from '#lib/check/text.js';
 	let { card, onresult } = $props();
 	// labelled answers start with their lines in place, so nobody retypes a label
 	const lines = (card.args?.fields || card.args?.parts || []).map((f) => f.label + ': ');

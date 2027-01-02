@@ -1,5 +1,5 @@
-import { toc } from '$lib/content.js';
-import assets from '$lib/generated/assets.json';
+import { toc } from '#lib/content.js';
+import assets from '#lib/generated/assets.json';
 
 export function load() {
 	const t = toc();

@@ -5,11 +5,12 @@
 	import '@fontsource/jetbrains-mono/400.css';
 	import '@fontsource/jetbrains-mono/700.css';
 	import '../app.css';
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import { store } from '$lib/store.js';
+	import { store } from '#lib/store.js';
 	import config from '../../course.config.js';
+	const base = resolve('/').replace(/\/$/, ''); // the site's address without the last slash
 
 	let { children } = $props();
 	let theme = $state('system');
